@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Massagem | Relaxamento e Bem-Estar</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f8f0;
+      color: #1f2922;
+      line-height: 1.6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f7faf3, #dcebd4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "✦";
+      position: absolute;
+      font-size: 180px;
+      color: rgba(83, 111, 82, 0.08);
+      top: 60px;
+      left: 30px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: "♡";
+      position: absolute;
+      font-size: 160px;
+      color: rgba(83, 111, 82, 0.08);
+      bottom: 60px;
+      right: 30px;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eaf3e4;
+      color: #50634b;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      border: 1px solid #cbdcc3;
+    }
+
+    h1 {
+      font-size: 4rem;
+      letter-spacing: 2px;
+      color: #20272a;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.6rem;
+      color: #6a7a61;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #3f493f;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #607753;
+      color: white;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(96, 119, 83, 0.25);
+    }
+
+    .btn:hover {
+      background: #46593c;
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(96, 119, 83, 0.35);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: #283229;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #687465;
+    }
+
+    .info-grid,
+    .services-grid,
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #d9e3d4;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(74, 91, 69, 0.10);
+      transition: 0.3s;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 38px rgba(74, 91, 69, 0.18);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #e6f0df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #536f52;
+    }
+
+    .card h3 {
+      color: #252d27;
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: #4a5549;
+      font-size: 0.98rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #536f52;
+      margin-top: 14px;
+    }
+
+    .time {
+      display: inline-block;
+      margin-top: 10px;
+      background: #edf5e8;
+      color: #536f52;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .package {
+      border: 2px solid #cbdcc3;
+      background: linear-gradient(145deg, #ffffff, #f2f8ee);
+    }
+
+    .special {
+      background: #eaf3e4;
+      border-left: 5px solid #607753;
+      padding: 20px;
+      border-radius: 18px;
+      margin-top: 25px;
+      color: #3f493f;
+    }
+
+    .form-section {
+      background: linear-gradient(135deg, #dcebd4, #f7faf3);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: 0 15px 35px rgba(74, 91, 69, 0.15);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 16px;
+      border: 1px solid #c3d2bd;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #607753;
+      box-shadow: 0 0 0 4px rgba(96, 119, 83, 0.12);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      background: #607753;
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 18px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 24px rgba(96, 119, 83, 0.25);
+    }
+
+    button:hover {
+      background: #46593c;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(96, 119, 83, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #66725f;
+      background: #eef4ea;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 2.7rem;
+      }
+
+      .subtitle {
+        font-size: 1.25rem;
+      }
+
+      .container {
+        padding: 50px 16px;
+      }
+
+      .form-section {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tag">Atendimento a domicílio</span>
+      <h1>MASSAGEM</h1>
+      <div class="subtitle">Relaxamento e Bem-Estar</div>
+      <p>Cuidado que alivia, bem-estar que transforma. Sessões relaxantes para aliviar tensões e melhorar sua qualidade de vida.</p>
+      <a href="#contato" class="btn">Agendar meu horário</a>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="container">
+      <div class="info-grid">
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Atendimento a domicílio</h3>
+          <p>Mais conforto e praticidade para você receber cuidado no seu próprio espaço.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🍃</div>
+          <h3>Foco no seu bem-estar</h3>
+          <p>Sessões pensadas para aliviar estresse, tensões e promover relaxamento físico e mental.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-title">
+        <h2>Cardápio de sessões</h2>
+        <p>Escolha o atendimento ideal para o seu momento.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="card">
+          <div class="icon">💆</div>
+          <h3>Localizada</h3>
+          <p>Costas, pescoço e ombros.</p>
+          <span class="time">20–30 min</span>
+          <div class="price">R$ 15</div>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧘</div>
+          <h3>Relaxante</h3>
+          <p>Massagem para alívio do estresse e tensões.</p>
+          <span class="time">40–50 min</span>
+          <div class="price">R$ 25</div>
+        </div>
+
+        <div class="card">
+          <div class="icon">🌿</div>
+          <h3>Completa</h3>
+          <p>Massagem no corpo todo para relaxamento profundo.</p>
+          <span class="time">60 min</span>
+          <div class="price">R$ 35</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-title">
+        <h2>Pacotes especiais</h2>
+        <p>Mais cuidado, menor investimento.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="card package">
+          <div class="icon">📅</div>
+          <h3>Semanal</h3>
+          <p>3 sessões completas por semana para cuidar de você.</p>
+          <span class="time">3 sessões completas</span>
+          <div class="price">R$ 40</div>
+        </div>
+
+        <div class="card package">
+          <div class="icon">🗓️</div>
+          <h3>Mensal</h3>
+          <p>Mais economia e constância para o seu bem-estar.</p>
+          <span class="time">12 sessões completas</span>
+          <div class="price">R$ 150</div>
+        </div>
+      </div>
+
+      <div class="special">
+        <strong>Desconto especial:</strong> pacotes pensados para facilitar o cuidado com menor investimento.
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-title">
+        <h2>Benefícios</h2>
+        <p>Seu bem-estar em boas mãos.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="card">
+          <div class="icon">🌸</div>
+          <h3>Alívio do estresse</h3>
+          <p>Ajuda a reduzir tensões acumuladas no dia a dia.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">👐</div>
+          <h3>Melhora da circulação</h3>
+          <p>Estimula o corpo e promove sensação de leveza.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🌱</div>
+          <h3>Relaxamento físico e mental</h3>
+          <p>Momento de pausa, cuidado e tranquilidade.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">♡</div>
+          <h3>Mais qualidade de vida</h3>
+          <p>Cuidado simples, acessível e acolhedor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="contato">
+      <div class="form-section">
+        <div class="section-title">
+          <h2>Solicite seu atendimento</h2>
+          <p>Preencha seus dados e entraremos em contato pelo WhatsApp informado.</p>
+        </div>
+
+        <form action="https://formspree.io/f/xvzjyzyb" method="POST">
+          <input type="text" name="nome" placeholder="Seu nome" required>
+
+          <input type="tel" name="whatsapp" placeholder="Seu WhatsApp" required>
+
+          <input type="email" name="email" placeholder="Seu e-mail (opcional)">
+
+          <select name="servico" required>
+            <option value="">Escolha o serviço desejado</option>
+            <option value="Localizada - R$ 15">Localizada - R$ 15</option>
+            <option value="Relaxante - R$ 25">Relaxante - R$ 25</option>
+            <option value="Completa - R$ 35">Completa - R$ 35</option>
+            <option value="Pacote semanal - R$ 40">Pacote semanal - R$ 40</option>
+            <option value="Pacote mensal - R$ 150">Pacote mensal - R$ 150</option>
+            <option value="Quero tirar dúvidas">Quero tirar dúvidas</option>
+          </select>
+
+          <textarea name="mensagem" placeholder="Mensagem, melhor horário para contato ou observação"></textarea>
+
+          <button type="submit">Solicitar atendimento</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Massagem | Relaxamento e Bem-Estar</strong></p>
+    <p>Estudante de Fisioterapia • Atendimento com responsabilidade, respeito e dedicação.</p>
+  </footer>
+
+</body>
+</html>
